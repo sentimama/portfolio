@@ -123,6 +123,16 @@
         // Testimonials
         var tesEl = $('#testimonialSwiper');
         if (tesEl) {
+            // Loop mode needs enough slides to fill both sides of the centered view.
+            var wrapper = $('.swiper-wrapper', tesEl);
+            var realSlides = $$('.swiper-slide', tesEl);
+            if (wrapper && realSlides.length && realSlides.length < 6) {
+                var needed = Math.max(0, 6 - realSlides.length);
+                for (var i = 0; i < needed; i++) {
+                    wrapper.appendChild(realSlides[i % realSlides.length].cloneNode(true));
+                }
+            }
+
             new Swiper(tesEl, {
                 slidesPerView: 1.15,
                 centeredSlides: true,
