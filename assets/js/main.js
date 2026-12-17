@@ -238,7 +238,7 @@
                 data.details
             ].join('\n');
 
-            var mailto = 'mailto:hello@aashraya.com.np'
+            var mailto = 'mailto:aashrayapokhrel14@gmail.com'
                 + '?subject=' + encodeURIComponent(subject)
                 + '&body=' + encodeURIComponent(body);
 
